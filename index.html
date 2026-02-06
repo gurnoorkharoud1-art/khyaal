@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Khyaal 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    font-family:'Segoe UI',sans-serif;
+    background:linear-gradient(135deg,#ff5f8d,#ff9aa2);
+    overflow:hidden;
+    color:white;
+}
+
+.center{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+}
+
+.card{
+    background:rgba(255,255,255,0.22);
+    padding:40px;
+    border-radius:25px;
+    box-shadow:0 25px 50px rgba(0,0,0,0.35);
+    backdrop-filter: blur(8px);
+    animation:fade 2s;
+    max-width:460px;
+    position:relative;
+    z-index:2;
+}
+
+.heart{
+    font-size:50px;
+    animation:beat 1.2s infinite;
+}
+
+@keyframes beat{
+    0%,100%{transform:scale(1);}
+    50%{transform:scale(1.3);}
+}
+
+h1{ font-size:36px; margin:10px 0; }
+
+.poem{
+    font-size:18px;
+    line-height:1.6;
+    font-style:italic;
+    opacity:0.95;
+    margin-top:15px;
+}
+
+button{
+    margin-top:25px;
+    padding:12px 34px;
+    font-size:18px;
+    border:none;
+    border-radius:35px;
+    background:white;
+    color:#ff3f6c;
+    cursor:pointer;
+    box-shadow:0 10px 25px rgba(0,0,0,0.25);
+}
+
+button:hover{ background:#ffe1e8; }
+
+.hidden{display:none;}
+
+.flower{
+    position:absolute;
+    top:-40px;
+    font-size:24px;
+    animation: fall linear infinite;
+    z-index:1;
+}
+
+@keyframes fall{
+    to{ transform:translateY(110vh) rotate(360deg); }
+}
+
+@keyframes fade{
+    from{opacity:0; transform:translateY(35px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+/* 📱 Mobile Responsive */
+@media (max-width:600px){
+    .card{
+        padding:28px;
+        border-radius:20px;
+        max-width:90%;
+    }
+    h1{ font-size:28px; }
+    .poem{ font-size:16px; line-height:1.5; }
+    p{ font-size:17px; }
+    .heart{ font-size:42px; }
+    button{
+        font-size:17px;
+        padding:12px 28px;
+    }
+    .flower{ font-size:20px; }
+}
+</style>
+</head>
+
+<body onload="startFlowers()">
+
+<!-- PAGE 1 -->
+<div id="page1" class="center">
+    <div class="card">
+        <div class="heart">❤️</div>
+        <h1>Oye Sohni</h1>
+
+        <div class="poem">
+            jd akha muhre tu aa jave,<br>
+            mnu dunia be-rangi lagdi aa…<br>
+            onj ta ma sirf chaa hi pinda,<br>
+            je bulave coffee te,<br>
+            fr oh vi changi lagdi aa ☕<br><br>
+
+            tre ch hi gawach java,<br>
+            koi khyaal na dunia-dari da…<br>
+            haan tu <b>KHAROUD</b> nu kar de,<br>
+            dinda ma bharosa umr sari da…💫
+        </div>
+
+        <button onclick="openPage2()">➜</button>
+    </div>
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2" class="center hidden">
+    <div class="card">
+        <h1>Ajj din kiven langheya?💖</h1>
+        <p style="font-size:20px; line-height:1.7;">
+            
+            Ghar ch sab vadhia ne? 🌸<br><br>
+
+            Rabb kare hamesha muskurandi rahe,<br>
+            kyunki teri smile<br>
+            kise nu bahut pyari lagdi aa 💫
+
+        </p>
+    </div>
+</div>
+
+<script>
+function openPage2(){
+    document.getElementById("page1").classList.add("hidden");
+    document.getElementById("page2").classList.remove("hidden");
+}
+
+/* 🌸 Flowers on both pages */
+function startFlowers(){
+    const flowers=["🌸","🌼","🌺","🌷","💮"];
+    setInterval(()=>{
+        const f=document.createElement("div");
+        f.className="flower";
+        f.innerText=flowers[Math.floor(Math.random()*flowers.length)];
+        f.style.left=Math.random()*100+"vw";
+        f.style.animationDuration=(5+Math.random()*3)+"s";
+        document.body.appendChild(f);
+        setTimeout(()=>f.remove(),9000);
+    },450);
+}
+</script>
+
+</body>
+</html>
